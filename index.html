@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content ="width=device-width, initial-scale=1.0">
+        <title>Property Price Estimator</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f4f4;
+                padding: 40px;
+                text-align: center;
+            }
+            h1{
+                color: #2c3e50
+            }
+            .container {
+                background: white;
+                padding: 20px;
+                border-radius: 8px;
+                width: 400px; 
+                margin: auto;
+                box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+            }
+            select, input{
+                width: 90%;
+                padding: 8px;
+                margin: 10px 0;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+            }
+            button {
+                background-color: #3498db;
+                color:white;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 1em;
+            }
+            button:hover {
+                background-color: #2980b9;
+            }
+            #result {
+                margin-top: 20px;
+                font-size: 1.2em;
+                color: #16a085;
+            }
+            footer{
+                margin-top: 40px;
+                font-size: 0.9em;
+                color: #777;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Property Price Estimator</h1>
+        <p>This tool help first-time buyers estimate a fair property price based on location, property type, and bedrooms.</p>
+        <div class="container">
+            <label for="location"></label>Select Location:<br>
+            <select id="location">
+                <option value="London">London</option>
+                <option value="Manchester">Manchester</option>
+                <option value="Birmingham">Birmingham</option>
+                <option value="Leeds">Leeds</option>
+                <option value="Liverpool">Liverpool</option>
+            </select><br>
+            <label for="type">Property Type:</label><br>
+            <select id="type">
+                <option value="flat">Flat</option>
+                <option value="terraced">Terraced</option>
+                <option value="semi-detached">Semi-Detached</option>
+                <option value="detached">Detached</option>
+                </select><br>
+                <label for="bedrooms">Number of Bedrooms:</label><br>
+                <input type="number" id="bedrooms" min="1" value="2"><br>
+                <button onclick="estimatePrice()">Estimate Price</button>
+                <div id="result"></div>
+                </div>
+               
+                <script>
+                    const basePrices = {
+                        "London": 500000,
+                        "Manchester": 250000,
+                        "Birmingham": 230000,
+                        "Leeds": 240000,
+                        "Liverpool": 220000
+                    };
+                    const typeMultiplier = {
+                        "flat": 0.8,
+                        "terraced": 0.9,
+                        "semi-detached": 1.0,
+                        "detached": 1.2
+                    };
+                    function estimatePrice() {
+                        const location = document.getElementById("location").value;
+                        const type = document.getElementById("type").value;
+                        const bedrooms = parseInt(document.getElementById("bedrooms").value) || 1;
+                        let base = basePrices[location] || 250000;
+                        let price = base *typeMultiplier[type] + (bedrooms -1) *25000;
+                        const output = document.getElementById("result");
+                        output.innerHTML = `Estimated fair price: <strong>£${Math.round(price).toLocaleString()}</strong>`;
+
+
+                        
+                    }
+                </script>
+
+
+    </body>
+
+</html>
